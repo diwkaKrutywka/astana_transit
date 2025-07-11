@@ -1,15 +1,57 @@
 <template>
   <div>
-    <RouterView />
+    <div class="mt-32">
+      <div class="m-auto w-100">
+        <img src="./assets/logo.png" alt="" />
+      </div>
+    </div>
+    <transition :name="transitionName" mode="out-in">
+      <router-view v-slot="{ Component }">
+        <component :is="Component" />
+      </router-view>
+    </transition>
+
+    <FooterNavigation v-if="showFooter" />
   </div>
 </template>
 <script setup>
-import { onMounted } from "vue";
+import { computed, watch, onMounted } from "vue";
 import { useMainData } from "@/stores/mainData.js";
+import FooterNavigation from "./components/mainPage/FooterNavigation.vue";
+import { useRouter } from "vue-router";
+
+const store = useMainData();
+const router = useRouter();
+
+const showFooter = computed(() => {
+  return store.language ? true : false;
+});
 
 onMounted(() => {
+  if (store.language === "") {
+    router.push("/");
+  }
   useMainData();
 });
 </script>
 
-<style scoped></style>
+<style>
+/* Размеры терминала */
+#app {
+  width: 1080px;
+  height: 1920px;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: 0 auto;
+  position: relative;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-area {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+</style>

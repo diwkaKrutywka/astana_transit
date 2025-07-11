@@ -1,4 +1,10 @@
 {
-  "hello": "Привет, мир!",
-  "welcome": "Добро пожаловать, {{name}}!"
+  "individual_entity": "Физическое лицо",
+  "legal_entity": "Юридическое лицо",
+  "gov_institutions": "Государственные учреждения",
+  "individual_entrepreneur": "ИП / Физическое лицо",
+  "JSC/LLP": "АО / ТОО",
+  "main": "Главная страница",
+  "appeals": "Обращения",
+  "documents":"Перечень документов"
 }

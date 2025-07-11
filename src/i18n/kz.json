@@ -1,4 +1,10 @@
 {
-  "hello": "Hello, world!",
-  "welcome": "Welcome, {{name}}!"
+  "individual_entity": "Жеке тұлға",
+  "legal_entity": "Заңды тұлға",
+  "gov_institutions": "Мемлекеттік мекемелер",
+  "individual_entrepreneur": "Жеке кәсіпкер / Жеке тұлға",
+  "JSC/LLP": "АҚ / ЖШС",
+  "main": "Басты бет",
+  "appeals": "Өтініштер",
+  "documents": "Құжаттар тізімі"
 }

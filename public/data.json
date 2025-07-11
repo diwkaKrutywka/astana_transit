@@ -1,0 +1,731 @@
+{
+  "ru": {
+    "individual_entity": [
+      {
+        "id": 1,
+        "title": "Изменение информации по собственнику",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Правоустанавливающий документ на объект недвижимости (ДКП, акт приема-передачи, договор дарения, договор найма и т.д.)",
+          "Удостоверение личности или паспорт владельца недвижимости"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Изменение информации по отапливаемой площади",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Правоустанавливающий документ на объект недвижимости (ДКП, акт приема-передачи, договор дарения, договор найма и т.д.)",
+          "Удостоверение личности или паспорт владельца недвижимости",
+          "Технический паспорт на объект невижимости"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Изменение информации по количеству проживающих",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Правоустанавливающий документ на объект недвижимости (ДКП, акт приема-передачи, договор дарения, договор найма и т.д.)",
+          "Удостоверение личности или паспорт владельца недвижимости",
+          "Сведения о зарегистрированных лицах с портала Egov"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Переоформление договора в связи со сменой собственника",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Правоустанавливающий документ на объект недвижимости (ДКП, акт приема-передачи, договор дарения, договор найма и т.д.)",
+          "Удостоверение личности или паспорт владельца недвижимости"
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Регистрация водомеров горячего водоснабжения",
+        "documents": ["Акт регистрации водомера ГКП «Астана су арнасы»"]
+      },
+      {
+        "id": 6,
+        "title": "Заявление на перерасчет начислений отопления",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Правоустанавливающий документ на объект недвижимости (ДКП, акт приема-передачи, договор дарения, договор найма и т.д.)",
+          "Удостоверение личности или паспорт владельца недвижимости",
+          "Технический паспорт на объект невижимости"
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Заявление на перерасчет начислений ГВС",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Удостоверение личности или паспорт владельца недвижимости",
+          "Акт регистрации водомера ГКП «Астана су арнасы»",
+          "Акт снятия фактических показании прибора учета горячего водоснабжения АО «Астана-Теплотранзит»"
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Заявление на расторжение договора на оказание услуг по реализации тепловой энергии",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Правоустанавливающий документ на объект недвижимости (ДКП, акт приема-передачи, договор дарения, договор найма и т.д.)",
+          "Удостоверение личности или паспорт владельца недвижимости"
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Заявление на визит контролера для фиксации текущих показаний водомеров",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Правоустанавливающий документ на объект недвижимости (ДКП, акт приема-передачи, договор дарения, договор найма и т.д.)",
+          "Удостоверение личности или паспорт владельца недвижимости"
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Выдача справки о имении/неимении задолженности",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Правоустанавливающий документ на объект недвижимости (ДКП, акт приема-передачи, договор дарения, договор найма и т.д.)",
+          "Удостоверение личности или паспорт владельца недвижимости",
+          "При наличии прибора учета, акт снятия фактических показании прибора учета горячего водоснабжения АО «Астана-Теплотранзит» и/или ГКП «Астана су арнасы»"
+        ]
+      },
+      {
+        "id": 11,
+        "title": "Заключение договора, при открытии лицевого счета во вновь вводимых домах",
+        "documents": [
+          "Заявление на открытие лицевого счета от владельца недвижимости",
+          "Правоустанавливающий документ на объект недвижимости (ДКП, акт приема-передачи, договор дарения, договор найма и т.д.)",
+          "Удостоверение личности или паспорт владельца недвижимости",
+          "Технический паспорт на объект недвижимости (при наличии)",
+          "Акт регистрации водомера ГКП «Астана су арнасы» (при наличии)"
+        ]
+      },
+      {
+        "id": 12,
+        "title": "Заявление на приостановление начислений по ГВС",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Удостоверение личности или паспорт владельца недвижимости",
+          "При наличии прибора учета, акт снятия фактических показании прибора учета горячего водоснабжения АО «Астана-Теплотранзит» и/или ГКП «Астана су арнасы»"
+        ]
+      },
+      {
+        "id": 13,
+        "title": "Выдача акта сверки по физическим лицам",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Удостоверение личности или паспорт владельца недвижимости"
+        ]
+      },
+      {
+        "id": 14,
+        "title": "Заявление на переброс суммы",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Удостоверение личности или паспорт владельца недвижимости"
+        ]
+      },
+      {
+        "id": 15,
+        "title": "Заявление на отсрочку/рассрочку платежей",
+        "documents": [
+          "Заявление от владельца недвижимости",
+          "Удостоверение личности или паспорт владельца недвижимости"
+        ]
+      }
+    ],
+    "JSC/LLP": [
+      {
+        "id": 1,
+        "title": "Заявление на заключение договора (оригинал)",
+        "documents": [
+          "Заключение дополнительного соглашения к договору на оказание услуг по реализации тепловой энергии (добавление/исключение объектов, изменение тепловых нагрузок, увеличение/уменьшение суммы договора, изменение наименования потребителя, юридического адреса, реквизитов,  и т.д.)",
+          "Расторжение договора на оказание услуг по реализации тепловой энергии",
+          "Заявление на выдачу дубликата договора, технических документов"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Правоустанавливающие документы (копии / оригиналы)",
+        "documents": [
+          "справка о государственной регистрации юридического лица;",
+          "справка о зарегистрированных правах на недвижимое имущество или копии правоустанавливающего документа на объект (справка ЦОН с наличием государственной регистрации права, договор купли-продажи, аренды, найма, безвозмездного пользования, ссуды, доверительного управления имуществом и т.п.)",
+          "приказ (доверенность) на лицо, уполномоченное на подписание договора, с приложением документа, удостоверяющего личность, за исключением первого руководителя организации, на которого предоставляется приказ о его назначении"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Технические условия (оригинал)",
+        "documents": [
+          "Ддля вновь вводимых объектов, в случае изменения количества потребляемой тепловой энергии (или параметров теплоносителя), несоответствующего действующим техническим условиям и т.д. в соответствии с п. 8 Правил пользования тепловой энергией. Предоставление технических условий при смене владельца объектов не требуется"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Акт технической готовности систем теплоснабжения (копия) для вновь вводимых объектов",
+        "documents": []
+      },
+      {
+        "id": 5,
+        "title": "Акт разграничения балансовой принадлежности тепловых сетей и эксплуатационной ответственности сторон (оригинал)",
+        "documents": []
+      }
+    ],
+    "gov_institutions": [
+      {
+        "id": 1,
+        "title": "Заявление на заключение договора (оригинал)",
+        "documents": [
+          "C указанием суммы по договору на соответствующий финансовый год с учетом НДС и без НДС, вида бюджета, администратора бюджетных программ, бюджетной программы, подпрограмм, спецификаций"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Правоустанавливающие документы (копии / оригиналы):",
+        "documents": [
+          "Справка о государственной регистрации юридического лица",
+          "Справка о зарегистрированных правах на недвижимое имущество или копии правоустанавливающего документа на объект (справка ЦОН с наличием государственной регистрации права, договор купли-продажи, аренды, найма, безвозмездного пользования, ссуды, доверительного управления имуществом и т.п.)",
+          "Приказ (доверенность) на лицо, уполномоченное на подписание договора, с приложением документа, удостоверяющего личность, за исключением первого руководителя организации, на которого предоставляется приказ о его назначении"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Технические условия (оригинал)",
+        "documents": [
+          "для вновь вводимых объектов, в случае изменения количества потребляемой тепловой энергии (или параметров теплоносителя), несоответствующего действующим техническим условиям и т.д. в соответствии с п. 8 Правил пользования тепловой энергией. Предоставление технических условий при смене владельца объектов не требуется"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Акт технической готовности систем теплоснабжения (копия) для вновь вводимых объектов",
+        "documents": []
+      },
+      {
+        "id": 5,
+        "title": "Акт разграничения балансовой принадлежности тепловых сетей и эксплуатационной ответственности сторон (оригинал)",
+        "documents": []
+      }
+    ],
+    "individual_entrepreneur": [
+      {
+        "id": 1,
+        "title": "Заявление на заключение договора (оригинал)",
+        "documents": []
+      },
+      {
+        "id": 2,
+        "title": "Правоустанавливающие документы (копии / оригиналы",
+        "documents": [
+          "Cвидетельство индивидуального предпринимателя (индивидуальному предпринимателю), Удостоверение личности (индивидуальному предпринимателю, частному лицу)",
+          "Cправка о зарегистрированных правах на недвижимое имущество или копии правоустанавливающего документа на объект (справка ЦОН с наличием государственной регистрации права, договор купли-продажи, аренды, найма, безвозмездного пользования, ссуды, доверительного управления имуществом и т.п.)"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Технические условия (оригинал)",
+        "documents": [
+          "Для вновь вводимых объектов, в случае изменения количества потребляемой тепловой энергии (или параметров теплоносителя), несоответствующего действующим техническим условиям и т.д. в соответствии с п. 8 Правил пользования тепловой энергией. Предоставление технических условий при смене владельца объектов не требуется"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Акт технической готовности систем теплоснабжения (копия) для вновь вводимых объектов",
+        "documents": []
+      },
+      {
+        "id": 5,
+        "title": "Акт разграничения балансовой принадлежности тепловых сетей и эксплуатационной ответственности сторон (оригинал)",
+        "documents": []
+      }
+    ]
+  },
+  "kz": {
+    "individual_entity": [
+      {
+        "id": 1,
+        "title": "Меншік иесі туралы ақпаратты өзгерту",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік объектісіне құқық белгілейтін құжат (СШК, қабылдау-тапсыру актісі, сыйлау шарты, жалдау шарты және т.б.)",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Жылытылатын алаң туралы ақпаратты өзгерту",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік объектісіне құқық белгілейтін құжат (СШК, қабылдау-тапсыру актісі, сыйлау шарты, жалдау шарты және т.б.)",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты",
+          "Жылжымайтын мүлік объектісінің техникалық паспорты"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Тұратын адамдар саны туралы ақпаратты өзгерту",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік объектісіне құқық белгілейтін құжат (СШК, қабылдау-тапсыру актісі, сыйлау шарты, жалдау шарты және т.б.)",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты",
+          "Egov порталынан тіркелген тұлғалар туралы мәліметтер"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Меншік иесі ауысуына байланысты шартты қайта ресімдеу",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік объектісіне құқық белгілейтін құжат (СШК, қабылдау-тапсыру актісі, сыйлау шарты, жалдау шарты және т.б.)",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты"
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Ыстық сумен жабдықтау су өлшегіштерін тіркеу",
+        "documents": ["«Астана су арнасы» ҚКК су өлшегішін тіркеу актісі"]
+      },
+      {
+        "id": 6,
+        "title": "Жылыту төлемдерін қайта есептеу туралы өтініш",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік объектісіне құқық белгілейтін құжат (СШК, қабылдау-тапсыру актісі, сыйлау шарты, жалдау шарты және т.б.)",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты",
+          "Жылжымайтын мүлік объектісінің техникалық паспорты"
+        ]
+      },
+      {
+        "id": 7,
+        "title": "ЫСЖ төлемдерін қайта есептеу туралы өтініш",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты",
+          "«Астана су арнасы» ҚКК су өлшегішін тіркеу актісі",
+          "«Астана-Теплотранзит» АҚ ыстық сумен жабдықтау есептік приборының нақты көрсеткіштерін алу актісі"
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Жылу энергиясын іске асыру бойынша қызмет көрсету шартын бұзу туралы өтініш",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік объектісіне құқық белгілейтін құжат (СШК, қабылдау-тапсыру актісі, сыйлау шарты, жалдау шарты және т.б.)",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты"
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Су өлшегіштердің ағымдағы көрсеткіштерін бекіту үшін бақылаушының келуі туралы өтініш",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік объектісіне құқық белгілейтін құжат (СШК, қабылдау-тапсыру актісі, сыйлау шарты, жалдау шарты және т.б.)",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты"
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Берешек болу/болмау туралы анықтама беру",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік объектісіне құқық белгілейтін құжат (СШК, қабылдау-тапсыру актісі, сыйлау шарты, жалдау шарты және т.б.)",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты",
+          "Есептік прибор болған жағдайда, «Астана-Теплотранзит» АҚ және/немесе «Астана су арнасы» ҚКК ыстық сумен жабдықтау есептік приборының нақты көрсеткіштерін алу актісі"
+        ]
+      },
+      {
+        "id": 11,
+        "title": "Жаңадан салынатын үйлерде жеке шотты ашу кезінде шарт жасасу",
+        "documents": [
+          "Жылжымайтын мүлік иесінен жеке шот ашу туралы өтініш",
+          "Жылжымайтын мүлік объектісіне құқық белгілейтін құжат (СШК, қабылдау-тапсыру актісі, сыйлау шарты, жалдау шарты және т.б.)",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты",
+          "Жылжымайтын мүлік объектісінің техникалық паспорты (болған жағдайда)",
+          "«Астана су арнасы» ҚКК су өлшегішін тіркеу актісі (болған жағдайда)"
+        ]
+      },
+      {
+        "id": 12,
+        "title": "ЫСЖ бойынша төлемдерді тоқтата тұру туралы өтініш",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты",
+          "Есептік прибор болған жағдайда, «Астана-Теплотранзит» АҚ және/немесе «Астана су арнасы» ҚКК ыстық сумен жабдықтау есептік приборының нақты көрсеткіштерін алу актісі"
+        ]
+      },
+      {
+        "id": 13,
+        "title": "Жеке тұлғалар бойынша сверка актісін беру",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты"
+        ]
+      },
+      {
+        "id": 14,
+        "title": "Сомманы көшіру туралы өтініш",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты"
+        ]
+      },
+      {
+        "id": 15,
+        "title": "Төлемдерді кейінге қалдыру/бөліп төлеу туралы өтініш",
+        "documents": [
+          "Жылжымайтын мүлік иесінің өтініші",
+          "Жылжымайтын мүлік иесінің жеке куәлігі немесе паспорты"
+        ]
+      }
+    ],
+    "JSC/LLP": [
+      {
+        "id": 1,
+        "title": "Шарт жасасу туралы өтініш (түпнұсқа)",
+        "documents": [
+          "Жылу энергиясын іске асыру бойынша қызмет көрсету шартына қосымша келісім жасасу (объектілерді қосу/алып тастау, жылу жүктемелерін өзгерту, шарт сомасын арттыру/азайту, тұтынушы атауын, заңды мекенжайын, деректемелерін өзгерту және т.б.)",
+          "Жылу энергиясын іске асыру бойынша қызмет көрсету шартын бұзу",
+          "Шарттың, техникалық құжаттардың көшірмесін беру туралы өтініш"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Құқық белгілейтін құжаттар (көшірмелер / түпнұсқалар)",
+        "documents": [
+          "заңды тұлғаны мемлекеттік тіркеу туралы анықтама",
+          "жылжымайтын мүлікке тіркелген құқықтар туралы анықтама немесе объектіге құқық белгілейтін құжаттың көшірмелері (құқықты мемлекеттік тіркеу бар ХҚО анықтамасы, сату-сатып алу шарты, жалдау, жалға алу, тегін пайдалану, несие, мүлікті сенімді басқару шарты және т.б.)",
+          "шартқа қол қою құқығы берілген тұлғаға бұйрық (сенімхат), жеке куәландыратын құжат қоса беріледі, ұйым басшысынан басқа, ол үшін тағайындау туралы бұйрық беріледі"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Техникалық шарттар (түпнұсқа)",
+        "documents": [
+          "жаңадан енгізілетін объектілер үшін, тұтынылатын жылу энергиясы мөлшерін (немесе жылу тасымалдаушы параметрлерін) өзгерту жағдайында, ағымдағы техникалық шарттарға сәйкес келмейтін және т.б. Жылу энергиясын пайдалану ережелерінің 8-тармағына сәйкес. Объект иесі ауысқан кезде техникалық шарттарды ұсыну талап етілмейді"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Жаңадан енгізілетін объектілер үшін жылу жүйелерінің техникалық дайындығы актісі (көшірме)",
+        "documents": []
+      },
+      {
+        "id": 5,
+        "title": "Жылу желілерінің балансқа тиесілілігін және тараптардың пайдалану жауапкершілігін бөлу актісі (түпнұсқа)",
+        "documents": []
+      }
+    ],
+    "gov_institutions": [
+      {
+        "id": 1,
+        "title": "Шарт жасасу туралы өтініш (түпнұсқа)",
+        "documents": [
+          "ҚҚС-пен және ҚҚС-сыз тиісті қаржы жылына арналған шарт сомасын, бюджет түрін, бюджеттік бағдарламалар әкімшісін, бюджеттік бағдарламаны, бағдарлама бөлімдерін, спецификацияларды көрсете отырып"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Құқық белгілейтін құжаттар (көшірмелер / түпнұсқалар):",
+        "documents": [
+          "Заңды тұлғаны мемлекеттік тіркеу туралы анықтама",
+          "Жылжымайтын мүлікке тіркелген құқықтар туралы анықтама немесе объектіге құқық белгілейтін құжаттың көшірмелері (құқықты мемлекеттік тіркеу бар ХҚО анықтамасы, сату-сатып алу шарты, жалдау, жалға алу, тегін пайдалану, несие, мүлікті сенімді басқару шарты және т.б.)",
+          "Шартқа қол қою құқығы берілген тұлғаға бұйрық (сенімхат), жеке куәландыратын құжат қоса беріледі, ұйым басшысынан басқа, ол үшін тағайындау туралы бұйрық беріледі"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Техникалық шарттар (түпнұсқа)",
+        "documents": [
+          "жаңадан енгізілетін объектілер үшін, тұтынылатын жылу энергиясы мөлшерін (немесе жылу тасымалдаушы параметрлерін) өзгерту жағдайында, ағымдағы техникалық шарттарға сәйкес келмейтін және т.б. Жылу энергиясын пайдалану ережелерінің 8-тармағына сәйкес. Объект иесі ауысқан кезде техникалық шарттарды ұсыну талап етілмейді"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Жаңадан енгізілетін объектілер үшін жылу жүйелерінің техникалық дайындығы актісі (көшірме)",
+        "documents": []
+      },
+      {
+        "id": 5,
+        "title": "Жылу желілерінің балансқа тиесілілігін және тараптардың пайдалану жауапкершілігін бөлу актісі (түпнұсқа)",
+        "documents": []
+      }
+    ],
+    "individual_entrepreneur": [
+      {
+        "id": 1,
+        "title": "Шарт жасасу туралы өтініш (түпнұсқа)",
+        "documents": []
+      },
+      {
+        "id": 2,
+        "title": "Құқық белгілейтін құжаттар (көшірмелер / түпнұсқалар)",
+        "documents": [
+          "Жеке кәсіпкердің куәлігі (жеке кәсіпкерге), Жеке куәлік (жеке кәсіпкерге, жеке тұлғаға)",
+          "Жылжымайтын мүлікке тіркелген құқықтар туралы анықтама немесе объектіге құқық белгілейтін құжаттың көшірмелері (құқықты мемлекеттік тіркеу бар ХҚО анықтамасы, сату-сатып алу шарты, жалдау, жалға алу, тегін пайдалану, несие, мүлікті сенімді басқару шарты және т.б.)"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Техникалық шарттар (түпнұсқа)",
+        "documents": [
+          "Жаңадан енгізілетін объектілер үшін, тұтынылатын жылу энергиясы мөлшерін (немесе жылу тасымалдаушы параметрлерін) өзгерту жағдайында, ағымдағы техникалық шарттарға сәйкес келмейтін және т.б. Жылу энергиясын пайдалану ережелерінің 8-тармағына сәйкес. Объект иесі ауысқан кезде техникалық шарттарды ұсыну талап етілмейді"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Жаңадан енгізілетін объектілер үшін жылу жүйелерінің техникалық дайындығы актісі (көшірме)",
+        "documents": []
+      },
+      {
+        "id": 5,
+        "title": "Жылу желілерінің балансқа тиесілілігін және тараптардың пайдалану жауапкершілігін бөлу актісі (түпнұсқа)",
+        "documents": []
+      }
+    ]
+  },
+  "en": {
+    "individual_entity": [
+      {
+        "id": 1,
+        "title": "Change of property owner information",
+        "documents": [
+          "Application from property owner",
+          "Property ownership document (Sale Purchase Agreement, acceptance-transfer act, gift agreement, lease agreement, etc.)",
+          "Identity document or passport of property owner"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Change of heated area information",
+        "documents": [
+          "Application from property owner",
+          "Property ownership document (Sale Purchase Agreement, acceptance-transfer act, gift agreement, lease agreement, etc.)",
+          "Identity document or passport of property owner",
+          "Technical passport of real estate object"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Change of number of residents information",
+        "documents": [
+          "Application from property owner",
+          "Property ownership document (Sale Purchase Agreement, acceptance-transfer act, gift agreement, lease agreement, etc.)",
+          "Identity document or passport of property owner",
+          "Information about registered persons from Egov portal"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Contract re-registration due to change of ownership",
+        "documents": [
+          "Application from property owner",
+          "Property ownership document (Sale Purchase Agreement, acceptance-transfer act, gift agreement, lease agreement, etc.)",
+          "Identity document or passport of property owner"
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Registration of hot water supply meters",
+        "documents": ["Registration act of water meter by Astana Su Arnasy LLP"]
+      },
+      {
+        "id": 6,
+        "title": "Application for heating charges recalculation",
+        "documents": [
+          "Application from property owner",
+          "Property ownership document (Sale Purchase Agreement, acceptance-transfer act, gift agreement, lease agreement, etc.)",
+          "Identity document or passport of property owner",
+          "Technical passport of real estate object"
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Application for hot water supply charges recalculation",
+        "documents": [
+          "Application from property owner",
+          "Identity document or passport of property owner",
+          "Registration act of water meter by Astana Su Arnasy LLP",
+          "Act of actual readings of hot water supply meter by Astana-Teplotransit JSC"
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Application for termination of thermal energy supply services contract",
+        "documents": [
+          "Application from property owner",
+          "Property ownership document (Sale Purchase Agreement, acceptance-transfer act, gift agreement, lease agreement, etc.)",
+          "Identity document or passport of property owner"
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Application for controller visit to record current water meter readings",
+        "documents": [
+          "Application from property owner",
+          "Property ownership document (Sale Purchase Agreement, acceptance-transfer act, gift agreement, lease agreement, etc.)",
+          "Identity document or passport of property owner"
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Issuance of certificate of presence/absence of debt",
+        "documents": [
+          "Application from property owner",
+          "Property ownership document (Sale Purchase Agreement, acceptance-transfer act, gift agreement, lease agreement, etc.)",
+          "Identity document or passport of property owner",
+          "If metering device is available, act of actual readings of hot water supply meter by Astana-Teplotransit JSC and/or Astana Su Arnasy LLP"
+        ]
+      },
+      {
+        "id": 11,
+        "title": "Contract conclusion when opening personal account in newly constructed buildings",
+        "documents": [
+          "Application for opening personal account from property owner",
+          "Property ownership document (Sale Purchase Agreement, acceptance-transfer act, gift agreement, lease agreement, etc.)",
+          "Identity document or passport of property owner",
+          "Technical passport of real estate object (if available)",
+          "Registration act of water meter by Astana Su Arnasy LLP (if available)"
+        ]
+      },
+      {
+        "id": 12,
+        "title": "Application for suspension of hot water supply charges",
+        "documents": [
+          "Application from property owner",
+          "Identity document or passport of property owner",
+          "If metering device is available, act of actual readings of hot water supply meter by Astana-Teplotransit JSC and/or Astana Su Arnasy LLP"
+        ]
+      },
+      {
+        "id": 13,
+        "title": "Issuance of reconciliation act for individuals",
+        "documents": [
+          "Application from property owner",
+          "Identity document or passport of property owner"
+        ]
+      },
+      {
+        "id": 14,
+        "title": "Application for amount transfer",
+        "documents": [
+          "Application from property owner",
+          "Identity document or passport of property owner"
+        ]
+      },
+      {
+        "id": 15,
+        "title": "Application for payment deferral/installment",
+        "documents": [
+          "Application from property owner",
+          "Identity document or passport of property owner"
+        ]
+      }
+    ],
+    "JSC/LLP": [
+      {
+        "id": 1,
+        "title": "Application for contract conclusion (original)",
+        "documents": [
+          "Conclusion of additional agreement to thermal energy supply services contract (adding/excluding facilities, changing thermal loads, increasing/decreasing contract amount, changing consumer name, legal address, details, etc.)",
+          "Termination of thermal energy supply services contract",
+          "Application for issuance of contract duplicate and technical documents"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Title documents (copies/originals)",
+        "documents": [
+          "Certificate of state registration of legal entity",
+          "Certificate of registered rights to real estate or copies of property title documents (PSC certificate with state registration of rights, purchase-sale agreement, lease, rent, gratuitous use, loan, trust management agreement, etc.)",
+          "Order (power of attorney) for person authorized to sign the contract, with identity document attached, except for the head of organization who provides appointment order"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Technical conditions (original)",
+        "documents": [
+          "For newly commissioned facilities, in case of changes in thermal energy consumption (or heat carrier parameters) not corresponding to current technical conditions, etc. in accordance with clause 8 of Thermal Energy Usage Rules. Technical conditions are not required when changing facility owner"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Technical readiness certificate for heating systems (copy) for newly commissioned facilities",
+        "documents": []
+      },
+      {
+        "id": 5,
+        "title": "Act of delimitation of balance ownership of heating networks and operational responsibility of parties (original)",
+        "documents": []
+      }
+    ],
+    "gov_institutions": [
+      {
+        "id": 1,
+        "title": "Application for contract conclusion (original)",
+        "documents": [
+          "With specification of contract amount for respective financial year including VAT and without VAT, budget type, budget program administrator, budget program, sub-programs, specifications"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Title documents (copies/originals):",
+        "documents": [
+          "Certificate of state registration of legal entity",
+          "Certificate of registered rights to real estate or copies of property title documents (PSC certificate with state registration of rights, purchase-sale agreement, lease, rent, gratuitous use, loan, trust management agreement, etc.)",
+          "Order (power of attorney) for person authorized to sign the contract, with identity document attached, except for the head of organization who provides appointment order"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Technical conditions (original)",
+        "documents": [
+          "For newly commissioned facilities, in case of changes in thermal energy consumption (or heat carrier parameters) not corresponding to current technical conditions, etc. in accordance with clause 8 of Thermal Energy Usage Rules. Technical conditions are not required when changing facility owner"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Technical readiness certificate for heating systems (copy) for newly commissioned facilities",
+        "documents": []
+      },
+      {
+        "id": 5,
+        "title": "Act of delimitation of balance ownership of heating networks and operational responsibility of parties (original)",
+        "documents": []
+      }
+    ],
+    "individual_entrepreneur": [
+      {
+        "id": 1,
+        "title": "Application for contract conclusion (original)",
+        "documents": []
+      },
+      {
+        "id": 2,
+        "title": "Title documents (copies/originals)",
+        "documents": [
+          "Individual entrepreneur certificate (for individual entrepreneur), Identity document (for individual entrepreneur, private person)",
+          "Certificate of registered rights to real estate or copies of property title documents (PSC certificate with state registration of rights, purchase-sale agreement, lease, rent, gratuitous use, loan, trust management agreement, etc.)"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Technical conditions (original)",
+        "documents": [
+          "For newly commissioned facilities, in case of changes in thermal energy consumption (or heat carrier parameters) not corresponding to current technical conditions, etc. in accordance with clause 8 of Thermal Energy Usage Rules. Technical conditions are not required when changing facility owner"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Technical readiness certificate for heating systems (copy) for newly commissioned facilities",
+        "documents": []
+      },
+      {
+        "id": 5,
+        "title": "Act of delimitation of balance ownership of heating networks and operational responsibility of parties (original)",
+        "documents": []
+      }
+    ]
+  }
+}

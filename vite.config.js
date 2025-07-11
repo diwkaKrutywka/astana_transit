@@ -1,33 +1,38 @@
-import { fileURLToPath, URL } from 'node:url'
+import { fileURLToPath, URL } from "node:url";
 
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-import vueDevTools from 'vite-plugin-vue-devtools'
-import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+import vueDevTools from "vite-plugin-vue-devtools";
+import tailwindcss from "@tailwindcss/vite";
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    port: 3000, // любой нужный порт
+    allowedHosts: ["localhost", "127.0.0.1", ".ngrok.io", ".ngrok-free.app"],
+  },
+
   content: [
-    './index.html',
-    './src/**/*.{vue,js,ts,jsx,tsx,css}',
-    './**/*.vue', // Just in case
+    "./index.html",
+    "./src/**/*.{vue,js,ts,jsx,tsx,css}",
+    "./**/*.vue", // Just in case
   ],
-  plugins: [vue(), tailwindcss(), vueDevTools()],
+  plugins: [vue(), tailwindcss()],
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
   theme: {
     extend: {
       colors: {
-        'clinic-blue': '#0077B6',
-        'clinic-light-blue': '#E0F4FF',
-        'clinic-dark': '#005a8b',
+        "clinic-blue": "#0077B6",
+        "clinic-light-blue": "#E0F4FF",
+        "clinic-dark": "#005a8b",
       },
       borderRadius: {
-        '4xl': '2rem',
+        "4xl": "2rem",
       },
     },
   },
-})
+});
