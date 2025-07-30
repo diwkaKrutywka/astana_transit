@@ -1,13 +1,13 @@
 <template>
   <div>
     <div class="mt-32">
-      <div class="m-auto w-100">
+      <div class="m-auto w-100 full-height">
         <img src="./assets/logo.png" alt="" />
       </div>
     </div>
     <transition :name="transitionName" mode="out-in">
       <router-view v-slot="{ Component }">
-        <component :is="Component" />
+        <component :is="Component" /> 
       </router-view>
     </transition>
 
@@ -38,8 +38,9 @@ onMounted(() => {
 <style>
 /* Размеры терминала */
 #app {
-  width: 1080px;
-  height: 1920px;
+  width: 100%;
+  overflow: hidden;
+  height: 100vh;
   max-width: 100vw;
   max-height: 100vh;
   margin: 0 auto;

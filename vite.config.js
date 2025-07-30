@@ -8,7 +8,7 @@ import tailwindcss from "@tailwindcss/vite";
 // https://vite.dev/config/
 export default defineConfig({
   server: {
-    port: 3000, // любой нужный порт
+    port: 8080, // любой нужный порт
     allowedHosts: ["localhost", "127.0.0.1", ".ngrok.io", ".ngrok-free.app"],
   },
 
