@@ -11,27 +11,32 @@
         selectedCategory
       }}</span>
     </div>
-    <div
-      class="text-center mb-8 mt-20 animate-item"
-      style="animation-delay: 200ms"
-    >
+    <div class="text-center mb-8 mt-20 animate-item" style="animation-delay: 200ms">
       <p class="text-3xl text-gray-700">Чтобы распечатать документ</p>
       <p class="text-3xl text-gray-700">
         <span class="text-[#0077B6] font-bold"> выберите документ </span>
       </p>
     </div>
     <transition name="content-fade" appear>
-      <div
-        class="flex flex-col gap-y-1 space-y-3 max-w-2xl mx-auto max-h-[50rem] overflow-scroll"
-      >
-        <button
-          v-for="appeal in state.appealDocuments"
-          @click="print()"
-          :key="appeal.id"
-          class="p-10 w-full bg-[#0077B6] text-white text-xl font-medium rounded-full hover:bg-[#005a8b] transition-all shadow-md uppercase animate-item"
-        >
+      <div class="flex flex-col gap-y-1 space-y-3 max-w-2xl mx-auto max-h-[50rem] overflow-scroll">
+        <button v-for="appeal in state.appealDocuments" @click="print()" :key="appeal.id"
+          class="p-10 w-full bg-[#0077B6] text-white text-xl font-medium rounded-full hover:bg-[#005a8b] transition-all shadow-md uppercase animate-item">
           {{ appeal }}
         </button>
+        <div class="print-section">
+          <div class="mb-10">
+
+            <p class="text-2xl text-black ">Перечень документов необходимых по обращению :</p>
+            <p class="text-3xl text-gray-700">
+              <span class="text-[#0077B6] font-bold"> {{ state.selectedAppeal.title }}</span>
+            </p>
+          </div>
+
+          <div class=" pt-2 pb-2 w-[700px] break-words text-left text-2xl print-section-inner"
+            v-for="(item, index) in state.selectedAppeal.documents" :key="index">
+            <p>{{ index + 1 }}. {{ item }}</p>
+          </div>
+        </div>
       </div>
     </transition>
   </div>
@@ -48,13 +53,60 @@ const route = useRoute();
 const state = useMainData();
 const print = () => {
   // Здесь можно добавить логику для печати документа
+
+
+
   window.print();
 };
 onMounted(() => {
   useMainActions().getAppealDocs(route.params.id);
 });
 </script>
-<style scoped>
+<style>
+.print-section {
+  display: none;
+}
+
+/* Print styles */
+@media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  /* Hide URL and other print elements */
+  body {
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Hide everything */
+  * {
+    visibility: hidden;
+  }
+
+  #logo,
+  #logo * {
+    display: block;
+    visibility: visible;
+  }
+
+  /* Show only the print section */
+  .print-section,
+  .print-section * {
+    display: block;
+    visibility: visible;
+  }
+
+  /* Position it properly */
+  .print-section {
+    position: absolute;
+    left: 50px;
+    top: 300px;
+    display: block !important;
+    width: 100%;
+  }
+}
+
 .content-fade-enter-active {
   transition: opacity 0.5s ease;
 }
@@ -73,11 +125,13 @@ onMounted(() => {
     transform: translateY(30px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
   }
 }
+
 /* Фиксированные размеры */
 .h-full {
   height: 100%;
@@ -127,6 +181,7 @@ onMounted(() => {
     transform: translateY(20px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;

@@ -11,6 +11,9 @@ export const useMainActions = defineStore("mainActions ", () => {
   const changeLang = (lang) => {
     mainData.language.value = lang;
   };
+  const setSelectedAppeal = (appeal) => {
+    mainData.selectedAppeal.value = appeal;
+  };
 
   // определяем статус клиента
   const setUserType = (type) => {
@@ -45,6 +48,7 @@ export const useMainActions = defineStore("mainActions ", () => {
   };
 
   return {
+    setSelectedAppeal,
     resetLang,
     getAppealDocs,
     setUserType,

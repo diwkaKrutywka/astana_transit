@@ -1,13 +1,13 @@
 <template>
   <div>
     <div class="mt-32">
-      <div class="m-auto w-100 full-height">
-        <img src="./assets/logo.png" alt="" />
+      <div class="m-auto w-100 full-height" id="logo">
+        <img src="./assets/logo.png " alt="" />
       </div>
     </div>
     <transition :name="transitionName" mode="out-in">
       <router-view v-slot="{ Component }">
-        <component :is="Component" /> 
+        <component :is="Component" />
       </router-view>
     </transition>
 

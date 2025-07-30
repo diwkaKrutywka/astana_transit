@@ -49,6 +49,7 @@ const store = useMainData();
 const mainActions = useMainActions();
 
 const selectAppeal = (appeal) => {
+  useMainActions().setSelectedAppeal(appeal)
   router.push({ name: "appealDetails", params: { id: appeal.id } });
 };
 
