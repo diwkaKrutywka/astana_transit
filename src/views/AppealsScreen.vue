@@ -17,7 +17,7 @@
     </div>
     <transition name="content-fade" appear>
       <div class="flex flex-col gap-y-1 space-y-3 max-w-4xl mx-auto max-h-[50rem] overflow-scroll">
-        <div v-for="appeal in store.selectedUserTypeData" :key="appeal.id" class="w-full">
+        <div v-for="appeal in store.selectedUserTypeData" :key="appeal.id" class="w-full p-5">
           <!-- Кнопка обращения -->
           <button @click="selectAppeal(appeal)"
             class="p-10 w-full bg-[#0077B6] text-white text-2xl font-medium rounded-full hover:bg-[#005a8b] transition-all shadow-md uppercase animate-item"
