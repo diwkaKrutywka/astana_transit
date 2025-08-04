@@ -9,27 +9,57 @@
         selectedCategory
       }}</span>
     </div>
-    <div
-      class="text-center mb-8 mt-20 animate-item"
-      style="animation-delay: 200ms"
-    >
-      <p class="text-3xl text-gray-700">Чтобы узнать перечень документов</p>
-      <p class="text-3xl text-gray-700">
+    <div class="text-center mb-8 mt-50 animate-item" style="animation-delay: 200ms">
+      <p class="text-6xl text-gray-700">Чтобы узнать перечень документов</p>
+      <p class="text-6xl text-gray-700">
         <span class="text-[#0077B6] font-bold"> выберите обращение </span>
       </p>
     </div>
     <transition name="content-fade" appear>
-      <div
-        class="flex flex-col gap-y-1 space-y-3 max-w-2xl mx-auto max-h-[50rem] overflow-scroll"
-      >
-        <button
-          v-for="appeal in store.selectedUserTypeData"
-          @click="selectAppeal(appeal)"
-          :key="appeal.id"
-          class="p-10 w-full bg-[#0077B6] text-white text-xl font-medium rounded-full hover:bg-[#005a8b] transition-all shadow-md uppercase animate-item"
-        >
-          {{ appeal.title }}
-        </button>
+      <div class="flex flex-col gap-y-1 space-y-3 max-w-4xl mx-auto max-h-[50rem] overflow-scroll">
+        <div v-for="appeal in store.selectedUserTypeData" :key="appeal.id" class="w-full">
+          <!-- Кнопка обращения -->
+          <button @click="selectAppeal(appeal)"
+            class="p-10 w-full bg-[#0077B6] text-white text-2xl font-medium rounded-full hover:bg-[#005a8b] transition-all shadow-md uppercase animate-item"
+            :class="{ 'rounded-b-none': store.selectedAppeal?.id === appeal.id }">
+            {{ appeal.title }}
+          </button>
+
+          <!-- Аккордион с документами -->
+          <transition name="accordion" @enter="onEnter" @after-enter="onAfterEnter" @leave="onLeave"
+            @after-leave="onAfterLeave">
+            <div v-if="store.selectedAppeal?.id === appeal.id"
+              class="bg-white border-2 border-[#0077B6] border-t-0 rounded-b-6xl shadow-md overflow-hidden">
+              <div class="p-6">
+                <div class="print-section">
+                  <div class="mb-10 print-section-title">
+
+                    <p class="text-3xl text-gray-700 ">
+                      <span class="text-[#0077B6] font-bold break-words w-[700px]"> {{ store.selectedAppeal.title
+                      }}</span>
+                    </p>
+                  </div>
+                  <h3 class=" text-4xl font-semibold text-[#0077B6] mb-4 print-section-outer ">Необходимые
+                    документы:</h3>
+                  <ul class="space-y-2">
+                    <li v-for="(document, index) in store.selectedAppeal.documents" :key="index"
+                      class="flex items-start text-gray-700  break-words w-[700px]">
+                      <span class="text-[#0077B6] mr-2 mt-1">•</span>
+                      <span class="text-2xl">{{ document }}</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="text-right mt-6">
+                  <button @click="print()" class="
+                    bg-[#0077B6] text-white text-xl font-medium rounded-full
+                     hover:bg-[#005a8b] transition-all shadow-md uppercase py-5 px-10 ">
+                    печать
+                  </button>
+                </div>
+              </div>
+            </div>
+          </transition>
+        </div>
       </div>
     </transition>
   </div>
@@ -50,14 +80,73 @@ const mainActions = useMainActions();
 
 const selectAppeal = (appeal) => {
   useMainActions().setSelectedAppeal(appeal)
-  router.push({ name: "appealDetails", params: { id: appeal.id } });
+  // router.push({ name: "appealDetails", params: { id: appeal.id } });
 };
-
+const print = () => {
+  // Здесь можно добавить логику для печати документа
+  window.print();
+};
 onMounted(() => {
   useMainActions().getAppeals();
 });
 </script>
 <style scoped>
+.print-section {
+  display: block;
+}
+
+.print-section-title {
+  display: none;
+}
+
+/* Print styles */
+@media print {
+  .print-section-title {
+    display: block;
+  }
+
+  .print-section-outer {
+    display: none !important;
+  }
+
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  /* Hide URL and other print elements */
+  body {
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Hide everything */
+  * {
+    visibility: hidden;
+  }
+
+  #logo,
+  #logo * {
+    display: block;
+    visibility: visible;
+  }
+
+  /* Show only the print section */
+  .print-section,
+  .print-section * {
+    display: block !important;
+    visibility: visible;
+  }
+
+  /* Position it properly */
+  .print-section {
+    position: absolute;
+    left: 50px;
+    top: 300px;
+    display: block !important;
+    width: 100%;
+  }
+}
+
 .content-fade-enter-active {
   transition: opacity 0.5s ease;
 }
@@ -76,11 +165,13 @@ onMounted(() => {
     transform: translateY(30px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
   }
 }
+
 /* Фиксированные размеры */
 .h-full {
   height: 100%;
@@ -130,6 +221,7 @@ onMounted(() => {
     transform: translateY(20px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
