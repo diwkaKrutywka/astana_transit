@@ -16,19 +16,19 @@
       </p>
     </div>
     <transition name="content-fade" appear>
-      <div class="flex flex-col gap-y-1 space-y-3 max-w-4xl mx-auto max-h-[50rem] overflow-scroll">
+      <div class="flex flex-col gap-y-1 space-y-3 max-w-4xl mx-auto max-h-[100rem] overflow-scroll scroll-container">
         <div v-for="appeal in store.selectedUserTypeData" :key="appeal.id" class="w-full p-5">
           <!-- Кнопка обращения -->
           <button @click="selectAppeal(appeal)"
             class="p-10 w-full bg-[#0077B6] text-white text-2xl font-medium rounded-full hover:bg-[#005a8b] transition-all shadow-md uppercase animate-item"
-            :class="{ 'rounded-b-none': store.selectedAppeal?.id === appeal.id }">
+            :class="{ 'rounded-b-none': store.selectedAppeal?.id === appeal.id && store.selectedAppeal.documents.length > 0 }">
             {{ appeal.title }}
           </button>
 
           <!-- Аккордион с документами -->
           <transition name="accordion" @enter="onEnter" @after-enter="onAfterEnter" @leave="onLeave"
             @after-leave="onAfterLeave">
-            <div v-if="store.selectedAppeal?.id === appeal.id"
+            <div v-if="store.selectedAppeal?.id === appeal.id && store.selectedAppeal.documents.length > 0"
               class="bg-white border-2 border-[#0077B6] border-t-0 rounded-b-6xl shadow-md overflow-hidden">
               <div class="p-6">
                 <div class="print-section">
@@ -91,6 +91,34 @@ onMounted(() => {
 });
 </script>
 <style scoped>
+/* Контейнер с прокруткой */
+.scroll-container {
+ 
+  overflow-y: auto;
+}
+
+/* Ширина полосы прокрутки */
+.scroll-container::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Фон дорожки */
+.scroll-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+/* Сам ползунок */
+.scroll-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0077B6 );
+  border-radius: 10px;
+}
+
+/* При наведении */
+.scroll-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff5c5c, #ff0000);
+}
+
 .print-section {
   display: block;
 }
@@ -126,6 +154,8 @@ onMounted(() => {
 
   #logo,
   #logo * {
+    bottom: 40 !important;
+    position: relative;
     display: block;
     visibility: visible;
   }

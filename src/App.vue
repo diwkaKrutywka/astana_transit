@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="mt-32">
-      <div class="m-auto w-100 full-height" id="logo">
+      <div class="m-auto w-max full-height relative" :class="{ 'top-160': isMainPage }" id="logo">
         <img src="./assets/logo.png " alt="" />
       </div>
     </div>
@@ -23,6 +23,9 @@ import { useRouter } from "vue-router";
 const store = useMainData();
 const router = useRouter();
 
+const isMainPage = computed(() => {
+  return !store.language
+});
 const showFooter = computed(() => {
   return store.language ? true : false;
 });
