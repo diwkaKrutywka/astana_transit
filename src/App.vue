@@ -5,11 +5,14 @@
         <img src="./assets/logo.png " alt="" />
       </div>
     </div>
-    <transition :name="transitionName" mode="out-in">
-      <router-view v-slot="{ Component }">
-        <component :is="Component" />
-      </router-view>
-    </transition>
+    
+    <router-view v-slot="{ Component, route }">
+      <transition name="fade" mode="out-in">
+        <keep-alive>
+          <component :is="Component" :key="route.path" />
+        </keep-alive>
+      </transition>
+    </router-view>
 
     <FooterNavigation v-if="showFooter" />
   </div>

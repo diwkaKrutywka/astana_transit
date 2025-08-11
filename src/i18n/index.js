@@ -6,7 +6,7 @@ import en from './en.json';
 i18next.init({
   lng: 'ru',
   fallbackLng: 'kz',
-  debug: true,
+  debug: false,
   resources: {
     kz: { translation: kz },
     ru: { translation: ru },
