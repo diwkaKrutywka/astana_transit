@@ -62,13 +62,15 @@ onMounted(() => {
   useMainActions().getAppealDocs(route.params.id);
 });
 </script>
-<style>
+<!-- <style>
 .print-section {
   display: none;
 }
 
 /* Print styles */
 @media print {
+ 
+
   @page {
     margin: 0;
     size: auto;
@@ -84,11 +86,16 @@ onMounted(() => {
     visibility: hidden;
   }
 
+
+
   #logo,
   #logo * {
+
     display: block;
     visibility: visible;
   }
+
+  .print-section-outer {}
 
   /* Show only the print section */
   .print-section,
@@ -101,7 +108,7 @@ onMounted(() => {
   .print-section {
     position: absolute;
     left: 50px;
-    top: 300px;
+    top: 10px;
     display: block !important;
     width: 100%;
   }
@@ -187,4 +194,4 @@ onMounted(() => {
     opacity: 1;
   }
 }
-</style>
+</style> -->

@@ -1,18 +1,16 @@
 <template>
   <div>
-    <div class="mt-32">
-      <div class="m-auto w-max full-height relative" :class="{ 'top-160': isMainPage }" id="logo">
+    <div class="mt-32 logoWrapper">
+      <div class="m-auto w-max full-height relative logoInner" :class="{ 'top-160': isMainPage }" id="logo">
         <img src="./assets/logo.png " alt="" />
       </div>
     </div>
     
-    <router-view v-slot="{ Component, route }">
-      <transition name="fade" mode="out-in">
-        <keep-alive>
-          <component :is="Component" :key="route.path" />
-        </keep-alive>
-      </transition>
-    </router-view>
+   <transition :name="transitionName" mode="out-in">
+      <router-view v-slot="{ Component }">
+        <component :is="Component" />
+      </router-view>
+    </transition>
 
     <FooterNavigation v-if="showFooter" />
   </div>

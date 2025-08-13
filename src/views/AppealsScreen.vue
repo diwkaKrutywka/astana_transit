@@ -31,11 +31,12 @@
             <div v-if="store.selectedAppeal?.id === appeal.id && store.selectedAppeal.documents.length > 0"
               class="bg-white border-2 border-[#0077B6] border-t-0 rounded-b-6xl shadow-md overflow-hidden">
               <div class="p-6">
-                <div class="print-section">
+                <div class="print-section" id="print-section">
                   <div class="mb-10 print-section-title">
 
-                    <p class="text-3xl text-gray-700 ">
-                      <span class="text-[#0077B6] font-bold break-words w-[700px]"> {{ store.selectedAppeal.title
+                    <p class="text-3xl text-black-700 appealTitle">
+                      <span class="appealTitle text-[#0077B6] font-bold break-words max-w-[600px]"> {{
+                        store.selectedAppeal.title
                       }}</span>
                     </p>
                   </div>
@@ -43,9 +44,10 @@
                     документы:</h3>
                   <ul class="space-y-2">
                     <li v-for="(document, index) in store.selectedAppeal.documents" :key="index"
-                      class="flex items-start text-gray-700  break-words w-[700px]">
-                      <span class="text-[#0077B6] mr-2 mt-1">•</span>
-                      <span class="text-2xl">{{ document }}</span>
+                      class="appealDocument flex items-start text-black-700  break-words max-w-[600px]">
+
+                      <span class="text-3xl">- {{ document }} </span>
+
                     </li>
                   </ul>
                 </div>
@@ -84,16 +86,21 @@ const selectAppeal = (appeal) => {
 };
 const print = () => {
   // Здесь можно добавить логику для печати документа
+  // const pxHeight = document.getElementById('print-section').offsetHeight;
+  // const mmHeight = pxHeight / 3.7795;
+
+  // console.log(`Высота блока: ${pxHeight}px ≈ ${mmHeight.toFixed(2)} мм`);
+
   window.print();
 };
 onMounted(() => {
   useMainActions().getAppeals();
 });
 </script>
-<style scoped>
+<style>
 /* Контейнер с прокруткой */
 .scroll-container {
- 
+
   overflow-y: auto;
 }
 
@@ -110,7 +117,7 @@ onMounted(() => {
 
 /* Сам ползунок */
 .scroll-container::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #0077B6 );
+  background: linear-gradient(180deg, #0077B6);
   border-radius: 10px;
 }
 
@@ -129,6 +136,17 @@ onMounted(() => {
 
 /* Print styles */
 @media print {
+  @page {
+    size: 10mm auto;
+    /* ширина 80 мм, высота по контенту */
+    margin: 0;
+  }
+
+  /* #print-section {
+    max-height: 324px;
+    overflow: hidden !important;
+  } */
+
   .print-section-title {
     display: block;
   }
@@ -140,6 +158,17 @@ onMounted(() => {
   @page {
     margin: 0;
     size: auto;
+  }
+
+  .logoWrapper {
+    margin-top: 0;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+
+  .logoInner {
+    /* margin-right: 25px; */
   }
 
   /* Hide URL and other print elements */
@@ -156,8 +185,8 @@ onMounted(() => {
   #logo * {
     bottom: 40 !important;
     position: relative;
-    display: block;
-    visibility: visible;
+    display: none;
+    visibility: hidden;
   }
 
   /* Show only the print section */
@@ -171,7 +200,7 @@ onMounted(() => {
   .print-section {
     position: absolute;
     left: 50px;
-    top: 300px;
+    top: 10px;
     display: block !important;
     width: 100%;
   }

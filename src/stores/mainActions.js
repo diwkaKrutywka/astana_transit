@@ -16,7 +16,7 @@ export const useMainActions = defineStore("mainActions ", () => {
   };
 
   // определяем статус клиента
-  const setUserType = (type) => {
+  const setUserType = (type) => {    
     mainData.userType.value = type;
     if (type !== "legal_entity") {
       router.push({ name: "appeals" }).catch((err) => {
