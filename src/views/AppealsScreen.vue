@@ -32,22 +32,15 @@
               class="bg-white border-2 border-[#0077B6] border-t-0 rounded-b-6xl shadow-md overflow-hidden">
               <div class="p-6">
                 <div class="print-section" id="print-section">
-                  <div class="mb-10 print-section-title">
-
-                    <p class="text-3xl text-black-700 appealTitle">
-                      <span class="appealTitle text-[#0077B6] font-bold break-words max-w-[600px]"> {{
-                        store.selectedAppeal.title
-                      }}</span>
+                  <div class="print-section-title">
+                    <p class="appealTitle">
+                      {{ store.selectedAppeal.title }}
                     </p>
                   </div>
-                  <h3 class=" text-4xl font-semibold text-[#0077B6] mb-4 print-section-outer ">Необходимые
-                    документы:</h3>
-                  <ul class="space-y-2">
-                    <li v-for="(document, index) in store.selectedAppeal.documents" :key="index"
-                      class="appealDocument flex items-start text-black-700  break-words max-w-[600px]">
 
-                      <span class="text-3xl">- {{ document }} </span>
-
+                  <ul>
+                    <li v-for="(document, index) in store.selectedAppeal.documents" :key="index" class="appealDocument">
+                      <span>- {{ document }}</span>
                     </li>
                   </ul>
                 </div>
@@ -135,74 +128,122 @@ onMounted(() => {
 }
 
 /* Print styles */
+/* Print styles для чекового принтера */
 @media print {
+
+  /* Настройки страницы для чековой ленты */
   @page {
-    size: 10mm auto;
-    /* ширина 80 мм, высота по контенту */
-    margin: 0;
+    size: 80mm auto;
+    /* Ширина чековой ленты 80мм, высота автоматическая */
+    margin: 2mm;
+    /* Минимальные отступы */
   }
 
-  /* #print-section {
-    max-height: 324px;
-    overflow: hidden !important;
-  } */
-
-  .print-section-title {
-    display: block;
+  /* Сброс базовых стилей */
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    font-family: Arial, sans-serif !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  .print-section-outer {
+  /* Скрыть всё кроме print-section и его дочерних элементов */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Показать только print-section и всё что внутри */
+  .print-section,
+  .print-section * {
+    visibility: visible !important;
+  }
+
+  /* Стили для print-section */
+  .print-section {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 76mm !important;
+    /* Чуть меньше ширины ленты для отступов */
+    margin: 0 !important;
+    padding: 2mm !important;
+    font-size: 12px !important;
+    color: black !important;
+    background: white !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Заголовок обращения */
+  .print-section .appealTitle {
+    font-size: 14px !important;
+    font-weight: bold !important;
+    margin-bottom: 3mm !important;
+    word-wrap: break-word !important;
+    text-align: left !important;
+    color: black !important;
+  }
+
+  /* Заголовок "Необходимые документы" - скрыть его */
+  .print-section h3,
+  .print-section .print-section-outer {
     display: none !important;
   }
 
-  @page {
-    margin: 0;
-    size: auto;
+  /* Список документов */
+  .print-section ul {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
   }
 
-  .logoWrapper {
-    margin-top: 0;
-    position: absolute;
-    top: 10px;
-    right: 10px;
+  .print-section li {
+    margin: 1mm 0 !important;
+    padding: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    word-wrap: break-word !important;
+    color: black !important;
   }
 
-  .logoInner {
-    /* margin-right: 25px; */
+  /* Текст документа */
+  .print-section .appealDocument span {
+    font-size: 11px !important;
+    color: black !important;
+    display: block !important;
   }
 
-  /* Hide URL and other print elements */
-  body {
-    -webkit-print-color-adjust: exact;
+  /* Заголовок показывать только при печати */
+  .print-section-title {
+    display: block !important;
   }
 
-  /* Hide everything */
-  * {
-    visibility: hidden;
-  }
-
-  #logo,
-  #logo * {
-    bottom: 40 !important;
-    position: relative;
-    display: none;
-    visibility: hidden;
-  }
-
-  /* Show only the print section */
-  .print-section,
+  /* Принудительный чёрно-белый режим */
   .print-section * {
-    display: block !important;
-    visibility: visible;
+    -webkit-print-color-adjust: exact !important;
+    color: black !important;
+    background: white !important;
   }
 
-  /* Position it properly */
-  .print-section {
-    position: absolute;
-    left: 50px;
-    top: 10px;
-    display: block !important;
-    width: 100%;
+  /* Отключаем переносы страниц внутри элементов */
+  .print-section * {
+    page-break-inside: avoid !important;
+  }
+
+  /* Убрать цветные акценты */
+  .print-section .text-\[#0077B6\] {
+    color: black !important;
+  }
+
+  /* Разделитель между заголовком и списком */
+  .print-section .appealTitle::after {
+    content: "";
+    display: block;
+    border-bottom: 1px solid black;
+    margin: 2mm 0;
   }
 }
 
