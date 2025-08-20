@@ -5,8 +5,8 @@
         <img src="./assets/logo.png " alt="" />
       </div>
     </div>
-    
-   <transition :name="transitionName" mode="out-in">
+
+    <transition :name="transitionName" mode="out-in">
       <router-view v-slot="{ Component }">
         <component :is="Component" />
       </router-view>
