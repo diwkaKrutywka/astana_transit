@@ -10,13 +10,15 @@ export const useMainActions = defineStore("mainActions ", () => {
   // смена языка
   const changeLang = (lang) => {
     mainData.language.value = lang;
+    getAppeals();
+    setSelectedAppeal();
   };
   const setSelectedAppeal = (appeal) => {
     mainData.selectedAppeal.value = appeal;
   };
 
   // определяем статус клиента
-  const setUserType = (type) => {    
+  const setUserType = (type) => {
     mainData.userType.value = type;
     if (type !== "legal_entity") {
       router.push({ name: "appeals" }).catch((err) => {
