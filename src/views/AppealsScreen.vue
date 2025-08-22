@@ -9,12 +9,44 @@
         selectedCategory
       }}</span>
     </div>
-    <div class="text-center mb-8 mt-50 animate-item" style="animation-delay: 200ms">
-      <p class="text-6xl text-gray-700">Чтобы узнать перечень документов</p>
-      <p class="text-6xl text-gray-700">
-        <span class="text-[#0077B6] font-bold"> выберите обращение </span>
-      </p>
+
+
+    <div v-if="currentLang === 'ru'" class="text-center">
+      <div class="text-center mb-8 mt-20 animate-item" style="animation-delay: 200ms">
+
+        <p class="text-6xl text-gray-700">Чтобы узнать перечень документов</p>
+        <p class="text-6xl text-gray-700">
+          <span class="text-[#0077B6] font-bold"> выберите обращение </span>
+        </p>
+      </div>
     </div>
+
+    <div v-else-if="currentLang === 'en'" class="text-center">
+      <div class="text-center mb-8 mt-20 animate-item" style="animation-delay: 200ms">
+
+        <p class="text-6xl text-gray-700">
+          To find out the list of documents</p>
+        <p class="text-6xl text-gray-700">
+          <span class="text-[#0077B6] font-bold"> select the request </span>
+        </p>
+      </div>
+
+    </div>
+
+    <div v-else class="text-center">
+      <div class="text-center mb-8 mt-20 animate-item" style="animation-delay: 200ms">
+
+        <p class="text-6xl text-gray-700">
+          Құжаттардың тізімін білу үшін
+        </p>
+        <p class="text-6xl text-gray-700">
+          <span class="text-[#0077B6] font-bold">
+            сұрауды таңдаңыз
+          </span>
+        </p>
+      </div>
+    </div>
+
     <transition name="content-fade" appear>
       <div class="flex flex-col gap-y-1 space-y-3 max-w-4xl mx-auto max-h-[100rem] overflow-scroll scroll-container">
         <div v-for="appeal in store.selectedUserTypeData" :key="appeal.id" class="w-full p-5">
@@ -67,6 +99,8 @@ import { useMainActions } from "../stores/mainActions";
 import { useMainData } from "../stores/mainData";
 import { useRouter } from "vue-router";
 
+const currentLang = ref(i18next.language);
+
 const t = ref((key, options) => i18next.t(key, options));
 
 const router = useRouter();
@@ -76,6 +110,11 @@ const mainActions = useMainActions();
 const selectAppeal = (appeal) => {
   useMainActions().setSelectedAppeal(appeal)
   // router.push({ name: "appealDetails", params: { id: appeal.id } });
+};
+
+const updateTranslations = () => {
+  t.value = (key, options) => i18next.t(key, options);
+  currentLang.value = i18next.language;
 };
 const print = () => {
   // Здесь можно добавить логику для печати документа
@@ -88,6 +127,11 @@ const print = () => {
 };
 onMounted(() => {
   useMainActions().getAppeals();
+  i18next.on("languageChanged", updateTranslations);
+});
+
+onBeforeUnmount(() => {
+  i18next.off("languageChanged", updateTranslations);
 });
 </script>
 <style>
