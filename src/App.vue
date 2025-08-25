@@ -13,24 +13,53 @@
     </transition>
 
     <FooterNavigation v-if="showFooter" />
+
+    <InactivityModal :is-visible="showInactivityModal" @close="handleInactivityModalClose" />
   </div>
 </template>
 <script setup>
-import { computed, watch, onMounted } from "vue";
-import { useMainData } from "@/stores/mainData.js";
+import { computed, watch, onMounted, ref } from "vue";
+import { useMainData } from "./stores/mainData";
+import { useAppStore } from "./stores/app";
 import FooterNavigation from "./components/mainPage/FooterNavigation.vue";
 import { useRouter } from "vue-router";
+import { useRoute } from "vue-router";
+import { useInactivity } from './components/composables/useInactivity'
+import InactivityModal from "./components/InactivityModal.vue";
 
 const store = useMainData();
+
+const appStore = useAppStore();
+
+
 const router = useRouter();
+const route = useRoute();
 
 const isMainPage = computed(() => {
   return !store.language
 });
+
+const { isInactive, resetInactivity } = useInactivity(appStore.isInactiveTimer) // 15 секунд
+
+const showInactivityModal = ref(false)
+
 const showFooter = computed(() => {
   return store.language ? true : false;
 });
+// Показываем окно при неактивности
+watch(isInactive, (value) => {
+  console.log(route.name);
 
+  if (value && route.name !== 'welcome') {
+    showInactivityModal.value = true
+  }
+})
+
+// Закрытие окна неактивности
+const handleInactivityModalClose = () => {
+  showInactivityModal.value = false
+  resetInactivity()
+}
 onMounted(() => {
   if (store.language === "") {
     router.push("/");
