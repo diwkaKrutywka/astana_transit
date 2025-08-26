@@ -1,115 +1,119 @@
-import { ref, onMounted, onUnmounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, onMounted, onUnmounted } from "vue";
+import { useRoute } from "vue-router";
+import { useMainData } from "../../stores/mainData";
 
-export function useInactivity(timeout = 10000) { // 10 секунд по умолчанию
-  const isInactive = ref(false)
-  const route = useRoute()
-  
-  let inactivityTimer = null
-  let lastActivity = Date.now()
-  
+export function useInactivity(timeout = 10000) {
+  // 10 секунд по умолчанию
+  const isInactive = ref(false);
+  const route = useRoute();
+
+  let inactivityTimer = null;
+  let lastActivity = Date.now();
+
   // Сбрасываем таймер неактивности
   const resetInactivityTimer = () => {
-    lastActivity = Date.now()
-    isInactive.value = false
-    
+    lastActivity = Date.now();
+    isInactive.value = false;
+
     if (inactivityTimer) {
-      clearTimeout(inactivityTimer)
+      clearTimeout(inactivityTimer);
     }
-    
+    // alert(useMainData().language);
     // На экране приветствия не отслеживаем неактивность
-    if (route.name === 'welcome') {
-      return
+    if (!useMainData().language) {
+      return;
     }
-    
+
     inactivityTimer = setTimeout(() => {
-      isInactive.value = true
-    }, timeout)
-  }
-  
+      isInactive.value = true;
+    }, timeout);
+  };
+
   // Обработка активности пользователя
   const handleUserActivity = () => {
     try {
       // Защита от слишком частых вызовов
-      const now = Date.now()
-      if (now - lastActivity > 100) { // 100ms дебаунс
-        resetInactivityTimer()
+      const now = Date.now();
+      if (now - lastActivity > 100) {
+        // 100ms дебаунс
+        resetInactivityTimer();
       }
     } catch (error) {
-      console.error('Ошибка обработки активности:', error)
+      console.error("Ошибка обработки активности:", error);
     }
-  }
-  
+  };
+
   // Запускаем отслеживание
   const startTracking = () => {
     // События которые считаем активностью
     const events = [
-      'mousedown',
-      'mousemove',
-      'keypress',
-      'scroll',
-      'touchstart',
-      'touchmove',
-      'click'
-    ]
-    
+      "mousedown",
+      "mousemove",
+      "keypress",
+      "scroll",
+      "touchstart",
+      "touchmove",
+      "click",
+    ];
+
     try {
-      events.forEach(event => {
-        document.addEventListener(event, handleUserActivity, true)
-      })
-      
+      events.forEach((event) => {
+        document.addEventListener(event, handleUserActivity, true);
+      });
+
       // Запускаем таймер
-      resetInactivityTimer()
+      resetInactivityTimer();
     } catch (error) {
-      console.error('Ошибка запуска отслеживания:', error)
+      console.error("Ошибка запуска отслеживания:", error);
     }
-  }
-  
+  };
+
   // Останавливаем отслеживание
   const stopTracking = () => {
     const events = [
-      'mousedown',
-      'mousemove',
-      'keypress',
-      'scroll',
-      'touchstart',
-      'touchmove',
-      'click'
-    ]
-    
+      "mousedown",
+      "mousemove",
+      "keypress",
+      "scroll",
+      "touchstart",
+      "touchmove",
+      "click",
+    ];
+
     try {
-      events.forEach(event => {
-        document.removeEventListener(event, handleUserActivity, true)
-      })
-      
+      events.forEach((event) => {
+        document.removeEventListener(event, handleUserActivity, true);
+      });
+
       if (inactivityTimer) {
-        clearTimeout(inactivityTimer)
-        inactivityTimer = null
+        clearTimeout(inactivityTimer);
+        inactivityTimer = null;
       }
     } catch (error) {
-      console.error('Ошибка остановки отслеживания:', error)
+      console.error("Ошибка остановки отслеживания:", error);
     }
-  }
-  
+  };
+
   // Ручной сброс неактивности
   const resetInactivity = () => {
-    isInactive.value = false
-    resetInactivityTimer()
-  }
-  
+    isInactive.value = false;
+    resetInactivityTimer();
+  };
+
   // Запускаем при монтировании
   onMounted(() => {
-    startTracking()
-  })
-  
+    startTracking();
+  });
+
   // Останавливаем при размонтировании
   onUnmounted(() => {
-    stopTracking()
-  })
-  
+    stopTracking();
+  });
+
   return {
     isInactive,
     resetInactivity,
-    resetInactivityTimer
-  }
+    startTracking,
+    resetInactivityTimer,
+  };
 }

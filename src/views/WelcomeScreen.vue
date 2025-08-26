@@ -98,9 +98,11 @@ import { ref, onMounted, onBeforeUnmount } from "vue";
 import i18next from "@/i18n";
 import { useMainActions } from "../stores/mainActions";
 import { useMainData } from "../stores/mainData";
+import { useAppStore } from '../stores/app'
 
 const currentLang = ref(i18next.language);
 const store = useMainData();
+const appStore = useAppStore()
 const t = ref((key, options) => i18next.t(key, options));
 
 const updateTranslations = () => {
@@ -111,6 +113,7 @@ const updateTranslations = () => {
 const changeLanguage = (lang) => {
   i18next.changeLanguage(lang);
   useMainActions().changeLang(lang);
+  appStore.setLanguage(lang)
 };
 
 onMounted(() => {

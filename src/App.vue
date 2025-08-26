@@ -39,7 +39,7 @@ const isMainPage = computed(() => {
   return !store.language
 });
 
-const { isInactive, resetInactivity } = useInactivity(appStore.isInactiveTimer) // 15 секунд
+const { isInactive, resetInactivity, startTracking } = useInactivity(appStore.isInactiveTimer) // 15 секунд
 
 const showInactivityModal = ref(false)
 
@@ -48,12 +48,16 @@ const showFooter = computed(() => {
 });
 // Показываем окно при неактивности
 watch(isInactive, (value) => {
-  console.log(route.name);
 
-  if (value && route.name !== 'welcome') {
+  if (value && store.language) {
     showInactivityModal.value = true
   }
 })
+watch(() => store.language, (val) => {
+  if (val) {
+    startTracking(); // ← запускаем отслеживание один раз
+  }
+}, { immediate: true });
 
 // Закрытие окна неактивности
 const handleInactivityModalClose = () => {

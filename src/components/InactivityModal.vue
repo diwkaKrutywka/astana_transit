@@ -55,7 +55,7 @@
 import { ref, watch, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAppStore } from '../stores/app'
-import { useMainData } from "../stores/mainData";
+import { useMainActions } from "../stores/mainActions";
 
 const props = defineProps({
   isVisible: {
@@ -67,7 +67,7 @@ const props = defineProps({
 const emit = defineEmits(['close'])
 
 const router = useRouter()
-const store = useMainData()
+const store = useAppStore()
 
 const timeRemaining = ref(5)
 let countdownInterval = null
@@ -76,15 +76,21 @@ let countdownInterval = null
 const translations = {
   kz: {
     title: 'Сіз әлі осындасыз ба?',
-    message: 'Жұмысты жалғастыру үшін кез келген батырманы басыңыз',
+    message: 'Жұмысты жалғастыру үшін "ҚАЛУ" батырмасын басыңыз',
     stay: 'ҚАЛУ',
     exit: 'ШЫҒУ'
   },
   ru: {
     title: 'Вы еще здесь?',
-    message: 'Нажмите любую кнопку для продолжения работы',
+    message: 'Нажмите "ОСТАТЬСЯ" для продолжения работы',
     stay: 'ОСТАТЬСЯ',
     exit: 'ВЫЙТИ'
+  },
+  en: {
+    title: 'Are you still here?',
+    message: 'Press "STAY" to continue interaction',
+    stay: 'STAY',
+    exit: 'EXIT'
   }
 }
 
@@ -121,7 +127,10 @@ const handleExit = () => {
   stopCountdown()
   emit('close')
   // Сбрасываем состояние
-
+  store.setSelectedCategory(null)
+  store.setLanguage(null)
+  useMainActions().changeLang(null);
+  useMainActions().setUserType(null)
   router.push('/')
 }
 
