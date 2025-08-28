@@ -7,7 +7,7 @@ export const useAppStore = defineStore("app", {
     avatarSize: "large", // Размер робота
     transitioning: false, // Идет ли анимация перехода
     selectedCategory: null, // Выбранная категория врачей или услуг
-    isInactiveTimer: 1000, // таймер видео неактивности
+    isInactiveTimer: 15000, // таймер видео неактивности
     welcomePageVideoTimer: 60000, // таймер видео на странице приветствия
     videoTimer: 10000, // таймер видео на других страницах
   }),
