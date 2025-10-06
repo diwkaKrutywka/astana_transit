@@ -21,6 +21,7 @@
 import { computed, watch, onMounted, ref } from "vue";
 import { useMainData } from "./stores/mainData";
 import { useAppStore } from "./stores/app";
+import { useAuthStore } from "./stores/auth";
 import FooterNavigation from "./components/mainPage/FooterNavigation.vue";
 import { useRouter } from "vue-router";
 import { useRoute } from "vue-router";
@@ -28,8 +29,8 @@ import { useInactivity } from './components/composables/useInactivity'
 import InactivityModal from "./components/InactivityModal.vue";
 
 const store = useMainData();
-
 const appStore = useAppStore();
+const authStore = useAuthStore();
 
 
 const router = useRouter();
@@ -65,6 +66,9 @@ const handleInactivityModalClose = () => {
   resetInactivity()
 }
 onMounted(() => {
+  // Инициализируем аутентификацию
+  authStore.restoreAuthData();
+  
   if (store.language === "") {
     router.push("/");
   }
