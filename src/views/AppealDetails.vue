@@ -53,9 +53,6 @@ const route = useRoute();
 const state = useMainData();
 const print = () => {
   // Здесь можно добавить логику для печати документа
-
-
-
   window.print();
 };
 onMounted(() => {
